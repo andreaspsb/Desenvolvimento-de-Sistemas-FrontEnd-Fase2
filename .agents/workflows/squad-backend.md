@@ -29,4 +29,4 @@ Adote ativamente o conhecimento das seguintes skills enquanto trabalha:
 4. Projete as interfaces e caminhos da API (recupere os padrões em `@api-design-principles`).
 5. Crie os endpoints necessários valendo-se das práticas da skill `@api-endpoint-builder` e garantindo padronização de erros (`@backend-dev-guidelines`).
 6. Rode testes / validações de build do lado do servidor se a estrutura estiver configurada.
-7. Comunique à equipe de Frontend (Dev) e/ou DevOps que a infraestrutura da API está finalizada.
+7. Comunique à equipe de Frontend e/ou DevOps que a infraestrutura da API está finalizada.

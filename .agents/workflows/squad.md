@@ -14,7 +14,7 @@ Este workflow orquestra um squad de agentes especializados para desenvolver, tes
 |---|---|---|
 | **Arquiteto** | Planeja features, revisa estrutura de tipos e rotas | `squad-arquiteto.md` |
 | **Backend Dev** | Constrói a API, regras de negócio e integra banco de dados | `squad-backend.md` |
-| **Dev Frontend** | Implementa components React/TSX | `squad-dev.md` |
+| **Dev Frontend** | Implementa components React/TSX | `squad-frontend.md` |
 | **QA** | Abre o browser, valida UI visualmente e grava sessões | `squad-qa.md` |
 | **DevOps** | Prepara o deploy, CI/CD, containers e observabilidade da aplicação | `squad-devops.md` |
 | **Revisor** | Revisa código, sugere melhorias e documenta | `squad-revisor.md` |
@@ -40,7 +40,7 @@ Se a feature necessitar de API ou banco de dados, ative o Backend Dev:
 ### Passo 3 — Implementação Visual (Dev Frontend)
 Com a fundação/API prontas, ative o Dev Frontend para implementar as telas:
 ```
-/squad-dev [componente ou página a implementar]
+/squad-frontend [componente ou página a implementar]
 ```
 
 ### Passo 4 — Validação Visual (QA)
