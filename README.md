@@ -11,6 +11,8 @@ Projeto desenvolvido para a disciplina **Desenvolvimento de Sistemas Front-End**
 
 Aplicação web de gerenciamento de séries assistidas, permitindo cadastrar, visualizar, editar e excluir séries. Desenvolvida com React, TypeScript e Vite.
 
+🔗 **Demo ao vivo:** [andreaspsb.github.io/Desenvolvimento-de-Sistemas-FrontEnd](https://andreaspsb.github.io/Desenvolvimento-de-Sistemas-FrontEnd/)
+
 ---
 
 ## 🖼️ Screenshots
@@ -85,7 +87,8 @@ Utiliza o componente `NavLink` do React Router para destacar automaticamente o l
 ### `components/SerieForm`
 Formulário utilizado tanto para **cadastrar** quanto para **editar** uma série. Responsável por:
 - Exibir os campos: Título, Número de Temporadas, Data de Lançamento, Diretor, Produtora, Categoria e Data em que assistiu
-- Validar se todos os campos foram preenchidos corretamente
+- Validar todos os campos obrigatoriamente com o atributo HTML5 `required`, apontando visualmente o campo inválido
+- Garantir que o número de temporadas seja ao menos 1 com `min="1"`
 - Ao salvar, redirecionar o usuário para a lista de séries (`/series`)
 - Detectar automaticamente se está no modo de adição ou edição com base no parâmetro de rota `:id`
 
