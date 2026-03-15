@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
+import { HashRouter as Router, Routes, Route } from 'react-router-dom'
 import { useState } from 'react'
 import type { Serie } from './types'
 import SerieForm from './components/SerieForm'

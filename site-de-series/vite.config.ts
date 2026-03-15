@@ -5,7 +5,7 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   plugins: [react()],
   base: process.env.GITHUB_ACTIONS
-    ? '/Desenvolvimento-de-Sistemas-FrontEnd/site-de-series/'
+    ? '/Desenvolvimento-de-Sistemas-FrontEnd/'
     : '/',
 })
 
