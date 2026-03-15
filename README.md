@@ -16,16 +16,16 @@ Aplicação web de gerenciamento de séries assistidas, permitindo cadastrar, vi
 ## 🖼️ Screenshots
 
 ### Página Inicial
-![Página Inicial](./docs/screenshot-home.png)
+![Página Inicial](./site-de-series/docs/screenshot-home.png)
 
 ### Lista de Séries
-![Lista de Séries](./docs/screenshot-lista.png)
+![Lista de Séries](./site-de-series/docs/screenshot-lista.png)
 
 ### Formulário de Cadastro
-![Formulário de Cadastro](./docs/screenshot-formulario.png)
+![Formulário de Cadastro](./site-de-series/docs/screenshot-formulario.png)
 
 ### Página Sobre
-![Sobre](./docs/screenshot-sobre.png)
+![Sobre](./site-de-series/docs/screenshot-sobre.png)
 
 ---
 
