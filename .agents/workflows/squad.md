@@ -6,6 +6,8 @@ description: Orquestrador principal do squad de agentes para o projeto site-de-s
 
 Este workflow orquestra um squad de agentes especializados para desenvolver, testar e revisar o projeto `site-de-series` de forma colaborativa e paralela.
 
+**Dica:** Os agentes deste squad são configurados para utilizar ativamente as ferramentas avançadas do pacote `antigravity-awesome-skills` (como `@architecture`, `@frontend-design` e `@doc-coauthoring`) para maximizar a qualidade das entregas.
+
 ## Agentes do Squad
 
 | Agente | Responsabilidade | Workflow |

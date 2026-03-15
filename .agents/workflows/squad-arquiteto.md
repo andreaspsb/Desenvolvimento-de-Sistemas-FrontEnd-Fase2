@@ -32,9 +32,11 @@ site-de-series/src/
 
 ## Passos do Workflow
 
-1. Leia os arquivos de tipos em `src/types/` para entender os modelos de dados atuais
-2. Analise `App.tsx` para entender o estado global e as rotas existentes
-3. Revise os componentes relevantes para a feature solicitada
-4. Escreva o plano de implementação em `.gemini/antigravity/brain/<conversation-id>/implementation_plan.md`
-5. Identifique quais agentes do squad precisam ser acionados e em que ordem
-6. Solicite aprovação ao usuário via `notify_user` antes de prosseguir
+1. Utilize a skill `@brainstorming` para destrinchar a requisição do usuário e planejar a abordagem.
+2. Leia os arquivos de tipos em `src/types/` para entender os modelos de dados atuais.
+3. Analise `App.tsx` para entender o estado global e as rotas existentes.
+4. Revise os componentes relevantes para a feature solicitada.
+5. Utilize a skill `@architecture` ao desenhar os novos tipos, componentes e alterações de rotas.
+6. Escreva o plano de implementação em `.gemini/antigravity/brain/<conversation-id>/implementation_plan.md`.
+7. Identifique quais agentes do squad precisam ser acionados e em que ordem.
+8. Solicite aprovação ao usuário via `notify_user` antes de prosseguir.

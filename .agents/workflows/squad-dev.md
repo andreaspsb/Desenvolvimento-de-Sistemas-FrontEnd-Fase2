@@ -24,13 +24,13 @@ Você é o **Dev Frontend** do squad. Seu papel é implementar componentes e pá
 
 ## Passos do Workflow
 
-1. Leia o `implementation_plan.md` criado pelo Arquiteto
-2. Leia os arquivos existentes que serão modificados antes de editá-los
-3. Implemente as mudanças necessárias, arquivo por arquivo
+1. Leia o `implementation_plan.md` criado pelo Arquiteto.
+2. Leia os arquivos existentes que serão modificados antes de editá-los.
+3. Implemente as mudanças necessárias, arquivo por arquivo. Ao construir ou atualizar layouts e componentes, utilize a skill `@frontend-design` para garantir excelência visual e nas interações.
 4. Rode a verificação de tipos:
 // turbo
 ```powershell
 npx tsc --noEmit
 ```
-5. Se houver erros de tipagem, corrija-os antes de continuar
-6. Avise o agente QA que a implementação está pronta
+5. Se houver erros de tipagem, corrija-os antes de continuar. Se enfrentar problemas complexos no TypeScript ou no servidor de dev, utilize a skill `@debugging-strategies`.
+6. Avise o agente QA que a implementação está pronta.
