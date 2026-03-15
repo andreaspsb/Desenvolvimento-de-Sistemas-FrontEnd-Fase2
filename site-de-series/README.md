@@ -1,73 +1,149 @@
-# React + TypeScript + Vite
+# 📺 Site de Séries — CRUD em React
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Projeto desenvolvido para a disciplina **Desenvolvimento de Sistemas Front-End**.
 
-Currently, two official plugins are available:
+**Aluno:** Andreas Paulus Scherdien Berwaldt 
+**Curso:** Curso Superior de Tecnologia em Análise e Desenvolvimento de Sistemas  
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## 📋 Descrição
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Aplicação web de gerenciamento de séries assistidas, permitindo cadastrar, visualizar, editar e excluir séries. Desenvolvida com React, TypeScript e Vite.
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 🖼️ Screenshots
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Página Inicial
+![Página Inicial](./docs/screenshot-home.png)
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Lista de Séries
+![Lista de Séries](./docs/screenshot-lista.png)
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Formulário de Cadastro
+![Formulário de Cadastro](./docs/screenshot-formulario.png)
+
+### Página Sobre
+![Sobre](./docs/screenshot-sobre.png)
+
+---
+
+## 🚀 Como executar o projeto
+
+### Pré-requisitos
+
+- [Node.js](https://nodejs.org/) v18 ou superior
+- npm (já incluso com o Node.js)
+
+### Passo a passo
+
+**1. Clone o repositório**
+```bash
+git clone https://github.com/andreaspsb/Desenvolvimento-de-Sistemas-FrontEnd.git
+cd Desenvolvimento-de-Sistemas-FrontEnd/site-de-series
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+**2. Instale as dependências**
+```bash
+npm install
+```
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+**3. Inicie o servidor de desenvolvimento**
+```bash
+npm run dev
+```
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+**4. Acesse no navegador**
+```
+http://localhost:5173
+```
+
+---
+
+## 🧱 Estrutura de Componentes
+
+### `App.tsx`
+Componente raiz da aplicação. Responsável por:
+- Gerenciar o estado global da lista de séries com `useState`
+- Definir todas as rotas da aplicação com React Router
+- Fornecer as funções de adicionar, editar e excluir séries para os componentes filhos
+
+---
+
+### `components/NavBar`
+Barra de navegação exibida em todas as páginas. Contém os links:
+- **Página Inicial** → `/`
+- **Sobre** → `/sobre`
+- **Cadastrar Séries** → `/adicionar`
+- **Lista de Séries** → `/series`
+
+Utiliza o componente `NavLink` do React Router para destacar automaticamente o link da página ativa.
+
+---
+
+### `components/SerieForm`
+Formulário utilizado tanto para **cadastrar** quanto para **editar** uma série. Responsável por:
+- Exibir os campos: Título, Número de Temporadas, Data de Lançamento, Diretor, Produtora, Categoria e Data em que assistiu
+- Validar se todos os campos foram preenchidos corretamente
+- Ao salvar, redirecionar o usuário para a lista de séries (`/series`)
+- Detectar automaticamente se está no modo de adição ou edição com base no parâmetro de rota `:id`
+
+---
+
+### `components/SerieList`
+Lista todas as séries cadastradas. Responsável por:
+- Exibir uma mensagem amigável caso nenhuma série tenha sido cadastrada
+- Listar as séries com todas as suas informações em cards
+- Oferecer botões de **Editar** (redireciona para o formulário de edição) e **Excluir** (com confirmação) em cada item
+- Exibir um botão "Cadastrar nova série" para acesso rápido ao formulário
+
+---
+
+### `components/Footer`
+Rodapé exibido em todas as páginas com a identificação do desenvolvedor.
+
+---
+
+### `pages/Home`
+Página inicial da aplicação. Exibe uma mensagem de boas-vindas e apresenta o propósito do projeto.
+
+---
+
+### `pages/Sobre`
+Página com a descrição do projeto, explicando o que é a aplicação e o contexto em que foi desenvolvida.
+
+---
+
+## 🛠️ Tecnologias utilizadas
+
+| Tecnologia | Versão | Uso |
+|---|---|---|
+| React | 19 | Biblioteca de UI |
+| TypeScript | 5 | Tipagem estática |
+| Vite | 7 | Bundler e dev server |
+| React Router DOM | 7 | Roteamento client-side |
+
+---
+
+## 📁 Estrutura de Pastas
+
+```
+site-de-series/
+├── public/
+├── src/
+│   ├── components/
+│   │   ├── Footer/
+│   │   ├── NavBar/
+│   │   ├── SerieForm/
+│   │   └── SerieList/
+│   ├── pages/
+│   │   ├── Home.tsx
+│   │   └── Sobre.tsx
+│   ├── types/
+│   │   └── index.ts       ← Tipo Serie
+│   ├── App.tsx
+│   └── main.tsx
+├── docs/                  ← Screenshots do projeto
+└── package.json
 ```

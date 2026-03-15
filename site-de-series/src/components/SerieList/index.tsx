@@ -1,5 +1,6 @@
 import type { Serie } from "../../types"
 import { useNavigate } from "react-router-dom"
+import './SerieList.css'
 
 function SerieList(props: { series: Serie[]; onDelete: (id: string) => void }) {
   //Uma página de listagem (séries cadastradas e todas as suas informações) com a possibilidade de exclusão e edição, podendo serem feitos através de botões ao lado de cada item.
@@ -19,7 +20,10 @@ function SerieList(props: { series: Serie[]; onDelete: (id: string) => void }) {
 
   return (
     <div className="serie-list">
-      <h2>Séries</h2>
+      <h2>Lista de séries</h2>
+      {props.series.length === 0 ? (
+        <p>Nenhuma série cadastrada ainda. Que tal adicionar uma?</p>
+      ) : (
       <ul>
         {props.series.map((serie) => (
           <li key={serie.id}>
@@ -37,6 +41,8 @@ function SerieList(props: { series: Serie[]; onDelete: (id: string) => void }) {
           </li>
         ))}
       </ul>
+      )}
+      <button onClick={() => navigate('/adicionar')}>Cadastrar nova série</button>
     </div>
   )
 }

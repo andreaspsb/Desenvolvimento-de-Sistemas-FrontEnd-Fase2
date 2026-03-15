@@ -1,5 +1,6 @@
 import type { Serie } from "../../types"
 import { useNavigate, useParams } from "react-router-dom"
+import './SerieForm.css'
 
 type SerieFormProps = {
   onAdd?: (nova: Serie) => void
@@ -54,7 +55,7 @@ function SerieForm({ onAdd, onEdit, series }: SerieFormProps) {
       onAdd?.(newSerie);
     }
 
-    navigate('/') // Volta pra listagem após salvar
+    navigate('/series') // Volta pra listagem após salvar
   }
 
   return (

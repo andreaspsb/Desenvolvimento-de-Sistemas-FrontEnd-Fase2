@@ -28,10 +28,9 @@ function App() {
     <Router>
       <div className="App">
         <NavBar />
-        <h1>Site de Séries</h1>
         <Routes>
-          <Route path="/home" element={<Home />} />
-          <Route path="/" element={<SerieList series={series} onDelete={excluirSerie} />} />
+          <Route path="/" element={<Home />} />
+          <Route path="/series" element={<SerieList series={series} onDelete={excluirSerie} />} />
           <Route path="/adicionar" element={<SerieForm onAdd={adicionarSerie} />} />
           <Route path="/editar/:id" element={<SerieForm series={series} onEdit={editarSerie} />} />
           <Route path="/sobre" element={<Sobre />} />
