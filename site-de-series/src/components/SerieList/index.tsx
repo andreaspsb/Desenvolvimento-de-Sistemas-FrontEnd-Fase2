@@ -3,8 +3,6 @@ import { useNavigate } from "react-router-dom"
 import './SerieList.css'
 
 function SerieList(props: { series: Serie[]; onDelete: (id: string) => void }) {
-  //Uma página de listagem (séries cadastradas e todas as suas informações) com a possibilidade de exclusão e edição, podendo serem feitos através de botões ao lado de cada item.
-  //Para a listagem, utilize uma tabela ou cards, onde cada linha ou card representa uma série cadastrada, exibindo suas informações e os botões de ação (editar e excluir).
 
   const navigate = useNavigate();
 

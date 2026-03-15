@@ -26,7 +26,7 @@ Você é o **Dev Frontend** do squad. Seu papel é implementar componentes e pá
 
 1. Leia o `implementation_plan.md` criado pelo Arquiteto.
 2. Leia os arquivos existentes que serão modificados antes de editá-los.
-3. Implemente as mudanças necessárias, arquivo por arquivo. Ao construir ou atualizar layouts e componentes, utilize a skill `@frontend-design` para garantir excelência visual e nas interações.
+3. Implemente as mudanças necessárias, arquivo por arquivo. Ao construir ou atualizar layouts e componentes, adote a mentalidade das skills `@senior-frontend`, `@ui-ux-pro-max`, `@react-ui-patterns` e `@frontend-design` para garantir excelência estrutural, visual, responsiva e nas interações.
 4. Rode a verificação de tipos:
 // turbo
 ```powershell

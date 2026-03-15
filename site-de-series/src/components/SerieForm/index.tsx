@@ -16,7 +16,6 @@ function SerieForm({ onAdd, onEdit, series }: SerieFormProps) {
 
   function handleSubmit(event: React.SyntheticEvent<HTMLFormElement>) {
     event.preventDefault();
-    // Lógica para enviar o formulário
     const formData = new FormData(event.currentTarget);
 
     const title = (formData.get('title') as string)?.trim();
