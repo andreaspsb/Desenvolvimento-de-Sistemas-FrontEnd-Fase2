@@ -1,18 +1,34 @@
 import type { Serie } from "../../types"
 import { useNavigate, useParams } from "react-router-dom"
-import './SerieForm.css'
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query"
+import { getSerieById, addSerie, updateSerie } from "../../services/serieService"
 
-type SerieFormProps = {
-  onAdd?: (nova: Serie) => void
-  onEdit?: (id: string, atualizada: Serie) => void
-  series?: Serie[]
-}
-
-function SerieForm({ onAdd, onEdit, series }: SerieFormProps) {
+function SerieForm() {
 
   const { id } = useParams();
-  const serieParaEditar = id ? series?.find((s) => s.id === id) : null;
+  const { data: serieParaEditar } = useQuery<Serie>({
+    queryKey: ['serie', id],
+    queryFn: () => getSerieById(Number(id)),
+    enabled: !!id,
+  });
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
+
+  const addMutation = useMutation({
+    mutationFn: (serie: Serie) => addSerie(serie),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['series'] });
+      navigate('/series')
+    },
+  });
+
+  const updateMutation = useMutation({
+    mutationFn: ({ serie }: { serie: Serie }) => updateSerie(serie),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['series'] });
+      navigate('/series')
+    },
+  });
 
   function handleSubmit(event: React.SyntheticEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -23,54 +39,70 @@ function SerieForm({ onAdd, onEdit, series }: SerieFormProps) {
     const seasons = Number(seasonsRaw);
     const releaseDate = (formData.get('releaseDate') as string)?.trim();
     const director = (formData.get('director') as string)?.trim();
-    const producer = (formData.get('producer') as string)?.trim();
+    const production = (formData.get('production') as string)?.trim();
     const category = (formData.get('category') as string)?.trim();
-    const watchedDate = (formData.get('watchedDate') as string)?.trim();
+    const watchedAt = (formData.get('watchedAt') as string)?.trim();
 
     if (!Number.isInteger(seasons) || seasons <= 0) {
       return;
     }
 
     const newSerie: Serie = {
-      id: Date.now().toString(),
+      id: id ? serieParaEditar!.id : Date.now(),
       title: title,
       seasons: seasons,
       releaseDate: releaseDate,
       director: director,
-      producer: producer,
+      production: production,
       category: category,
-      watchedDate: watchedDate
+      watchedAt: watchedAt
     };
 
     if (id) {
-      onEdit?.(id, newSerie);
+      updateMutation.mutate({ serie: newSerie });
     } else {
-      onAdd?.(newSerie);
+      addMutation.mutate(newSerie);
     }
-
-    navigate('/series') // Volta pra listagem após salvar
   }
 
   return (
-    <div className="serie-form">
-      <h2>{id ? 'Editar Série' : 'Adicionar Série'}</h2>
-      <form onSubmit={handleSubmit}>
-        <label htmlFor="title">Título:</label>
-        <input type="text" id="title" name="title" defaultValue={serieParaEditar?.title} placeholder="Título" required/>
-        <label htmlFor="seasons">Número de Temporadas:</label>
-        <input type="number" id="seasons" name="seasons" defaultValue={serieParaEditar?.seasons} placeholder="Número de Temporadas" min="1" required/>
-        <label htmlFor="releaseDate">Data de Lançamento da Temporada:</label>
-        <input type="date" id="releaseDate" name="releaseDate" defaultValue={serieParaEditar?.releaseDate} placeholder="Data de Lançamento da Temporada" required/>
-        <label htmlFor="director">Diretor:</label>
-        <input type="text" id="director" name="director" defaultValue={serieParaEditar?.director} placeholder="Diretor" required/>
-        <label htmlFor="producer">Produtora:</label>
-        <input type="text" id="producer" name="producer" defaultValue={serieParaEditar?.producer} placeholder="Produtora"   required/>
-        <label htmlFor="category">Categoria:</label>
-        <input type="text" id="category" name="category" defaultValue={serieParaEditar?.category} placeholder="Categoria" required/>
-        <label htmlFor="watchedDate">Data em que assistiu:</label>
-        <input type="date" id="watchedDate" name="watchedDate" defaultValue={serieParaEditar?.watchedDate} placeholder="Data em que assistiu" required/>
-        <button type="submit"> {id ? 'Salvar Alterações' : 'Adicionar Série'}</button>
-      </form>
+    <div className="container py-4">
+      <div className="card shadow-sm mx-auto" style={{ maxWidth: '600px' }}>
+        <div className="card-body">
+          <h2 className="card-title mb-4">{id ? 'Editar Série' : 'Adicionar Série'}</h2>
+          <form onSubmit={handleSubmit}>
+            <div className="mb-3">
+              <label htmlFor="title" className="form-label">Título:</label>
+              <input type="text" id="title" name="title" className="form-control" defaultValue={serieParaEditar?.title} placeholder="Título" required />
+            </div>
+            <div className="mb-3">
+              <label htmlFor="seasons" className="form-label">Número de Temporadas:</label>
+              <input type="number" id="seasons" name="seasons" className="form-control" defaultValue={serieParaEditar?.seasons} placeholder="Número de Temporadas" min="1" required />
+            </div>
+            <div className="mb-3">
+              <label htmlFor="releaseDate" className="form-label">Data de Lançamento da Temporada:</label>
+              <input type="date" id="releaseDate" name="releaseDate" className="form-control" defaultValue={serieParaEditar?.releaseDate} placeholder="Data de Lançamento da Temporada" required />
+            </div>
+            <div className="mb-3">
+              <label htmlFor="director" className="form-label">Diretor:</label>
+              <input type="text" id="director" name="director" className="form-control" defaultValue={serieParaEditar?.director} placeholder="Diretor" required />
+            </div>
+            <div className="mb-3">
+              <label htmlFor="production" className="form-label">Produtora:</label>
+              <input type="text" id="production" name="production" className="form-control" defaultValue={serieParaEditar?.production} placeholder="Produtora" required />
+            </div>
+            <div className="mb-3">
+              <label htmlFor="category" className="form-label">Categoria:</label>
+              <input type="text" id="category" name="category" className="form-control" defaultValue={serieParaEditar?.category} placeholder="Categoria" required />
+            </div>
+            <div className="mb-3">
+              <label htmlFor="watchedAt" className="form-label">Data em que assistiu:</label>
+              <input type="date" id="watchedAt" name="watchedAt" className="form-control" defaultValue={serieParaEditar?.watchedAt} placeholder="Data em que assistiu" required />
+            </div>
+            <button type="submit" className="btn btn-primary"> {id ? 'Salvar Alterações' : 'Adicionar Série'}</button>
+          </form>
+        </div>
+      </div>
     </div>
   )
 }

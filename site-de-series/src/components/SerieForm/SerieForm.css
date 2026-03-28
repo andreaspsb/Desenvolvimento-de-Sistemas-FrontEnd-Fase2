@@ -1,9 +1,0 @@
-.serie-form form {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 8px 16px;
-}
-
-.serie-form form button {
-    grid-column: 1 / -1;
-}

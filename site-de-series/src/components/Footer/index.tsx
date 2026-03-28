@@ -1,8 +1,8 @@
 
 function Footer() {
   return (
-    <footer className="footer">
-      <p>Desenvolvido por Andreas</p>
+    <footer className="bg-dark text-light text-center py-3 mt-auto">
+      <p className="mb-0">Desenvolvido por Andreas</p>
     </footer>
   )
 }

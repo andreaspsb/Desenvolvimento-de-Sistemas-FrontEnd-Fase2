@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Enunciado do projeto (não faz parte da entrega)
+docs/enunciado.md

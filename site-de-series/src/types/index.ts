@@ -1,10 +1,10 @@
 export type Serie = {
-  id: string
+  id: number
   title: string
   seasons: number
   releaseDate: string
   director: string
-  producer: string
+  production: string
   category: string
-  watchedDate: string
+  watchedAt: string
 }
