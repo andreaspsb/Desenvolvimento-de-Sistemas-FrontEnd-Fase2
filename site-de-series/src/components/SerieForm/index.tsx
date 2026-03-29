@@ -1,34 +1,13 @@
 import type { Serie } from "../../types"
 import { useNavigate, useParams } from "react-router-dom"
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query"
-import { getSerieById, addSerie, updateSerie } from "../../services/serieService"
+import { useSeries, useSerieById } from "../../hooks/useSeries"
 
 function SerieForm() {
 
   const { id } = useParams();
-  const { data: serieParaEditar } = useQuery<Serie>({
-    queryKey: ['serie', id],
-    queryFn: () => getSerieById(Number(id)),
-    enabled: !!id,
-  });
+  const { addSerie, updateSerie, isPending } = useSeries();
+  const { data: serieParaEditar } = useSerieById(id ? Number(id) : null);
   const navigate = useNavigate();
-  const queryClient = useQueryClient();
-
-  const addMutation = useMutation({
-    mutationFn: (serie: Serie) => addSerie(serie),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['series'] });
-      navigate('/series')
-    },
-  });
-
-  const updateMutation = useMutation({
-    mutationFn: ({ serie }: { serie: Serie }) => updateSerie(serie),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['series'] });
-      navigate('/series')
-    },
-  });
 
   function handleSubmit(event: React.SyntheticEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -59,9 +38,11 @@ function SerieForm() {
     };
 
     if (id) {
-      updateMutation.mutate({ serie: newSerie });
+      updateSerie(newSerie);
+      navigate('/series');
     } else {
-      addMutation.mutate(newSerie);
+      addSerie(newSerie);
+      navigate('/series');
     }
   }
 
@@ -99,7 +80,9 @@ function SerieForm() {
               <label htmlFor="watchedAt" className="form-label">Data em que assistiu:</label>
               <input type="date" id="watchedAt" name="watchedAt" className="form-control" defaultValue={serieParaEditar?.watchedAt} placeholder="Data em que assistiu" required />
             </div>
-            <button type="submit" className="btn btn-primary"> {id ? 'Salvar Alterações' : 'Adicionar Série'}</button>
+            <button type="submit" className="btn btn-primary" disabled={isPending}>
+              {isPending ? 'Salvando...' : (id ? 'Salvar Alterações' : 'Adicionar Série')}
+            </button>
           </form>
         </div>
       </div>

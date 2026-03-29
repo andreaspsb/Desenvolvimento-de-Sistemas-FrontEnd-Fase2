@@ -1,19 +1,11 @@
-import type { Serie } from "../../types"
 import { useNavigate } from "react-router-dom"
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { deleteSerie, getSeries, } from "../../services/serieService";
+import { useSeries } from "../../hooks/useSeries";
 
 function SerieList() {
 
   const navigate = useNavigate();
 
-  const queryClient = useQueryClient();
-
-  const deleteMutation = useMutation({
-    mutationFn: deleteSerie, onSuccess: () => queryClient.invalidateQueries({ queryKey: ['series'] })
-
-  })
-
+  const { series, isLoading, isError, deleteSerie, isPending } = useSeries();
 
   function handleEdit(id: number) {
     navigate(`/editar/${id}`);
@@ -21,14 +13,9 @@ function SerieList() {
 
   function handleDelete(id: number) {
     if (confirm('Tem certeza que deseja excluir esta série?')) {
-      deleteMutation.mutate(id);
+      deleteSerie(id);
     }
   }
-
-  const { data: series, isLoading, isError } = useQuery<Serie[]>({
-    queryKey: ['series'],
-    queryFn: getSeries,
-  });
 
   if (isLoading) {
     return (
@@ -51,8 +38,9 @@ function SerieList() {
     <div className="container py-4">
       <div className="d-flex justify-content-between align-items-center mb-4">
         <h2 className="mb-0">Lista de séries</h2>
+        {isPending && <span className="badge bg-warning">Operação em andamento...</span>}
       </div>
-      
+
       {(!series || series.length === 0) ? (
         <p className="alert alert-info">Nenhuma série cadastrada ainda. Que tal adicionar uma?</p>
       ) : (
@@ -82,7 +70,7 @@ function SerieList() {
                   <td>{serie.watchedAt}</td>
                   <td>
                     <button className="btn btn-sm btn-outline-secondary me-1" onClick={() => handleEdit(serie.id)}>Editar</button>
-                    <button className="btn btn-sm btn-outline-danger" onClick={() => handleDelete(serie.id)}>Excluir</button>
+                    <button className="btn btn-sm btn-outline-danger" onClick={() => handleDelete(serie.id)} disabled={isPending}>Excluir</button>
                   </td>
                 </tr>
               ))}

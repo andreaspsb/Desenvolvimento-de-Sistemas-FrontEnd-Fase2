@@ -87,6 +87,29 @@ Esse comando passará automaticamente pela aprovação de todos os **4 arquivos 
 
 A estrutura foi modularizada para manter um código limpo e permitir que o SPA (Single Page Application) opere via bibliotecas de navegação.
 
+### 📁 Estrutura de Pastas
+
+```
+src/
+├── hooks/                    ← Custom hooks
+│   └── useSeries.ts         ← Hook centralizado para operações CRUD
+├── components/               ← Componentes React
+│   ├── SerieForm/           ← Formulário de adição/edição
+│   ├── SerieList/           ← Lista de séries
+│   ├── NavBar/              ← Navegação
+│   └── Footer/              ← Rodapé
+├── pages/                    ← Páginas estáticas
+│   ├── Home.tsx
+│   └── Sobre.tsx
+├── services/                 ← Comunicação com API
+│   ├── api.ts               ← Instância Axios
+│   └── serieService.ts      ← Funções CRUD
+├── types/                    ← Definições TypeScript
+│   └── index.ts             ← Interface Serie
+├── App.tsx                   ← Roteamento principal
+└── main.tsx                  ← Entry point
+```
+
 ### Componentes Globais / Roteamento
 - **`App.tsx`**: O cérebro que encapsula as rotas com `React Router`, servindo a `<NavBar />`, inserindo as `<Routes>` centrais e repousando tudo acima do `<Footer />`.
 - **`components/NavBar`**: Barra de navegação baseada no Bootstrap (`navbar`) presente no cabeçalho em todas as páginas, contendo os links com `NavLink` para navegação entre as telas interativas ("Página Inicial", "Sobre", "Cadastrar", "Séries").
@@ -100,12 +123,21 @@ A estrutura foi modularizada para manter um código limpo e permitir que o SPA (
 Esses módulos agora encapsulam solicitações `Axios` controladas pelas features do `TanStack Query`.
 
 - **`components/SerieList`**: Componente da interface listando as séries por meio de uma requisição assíncrona `GET` sob os endpoints (`/series`).
+  - Utiliza hook customizado `useSeries()` para queries e mutations.
+  - Feedback visual (`isPending`) durante operações assíncronas.
   - Utiliza estado de *Loading...* (spinners) para tratar demora externa da API e desenha dinamicamente toda a exibição da lista em uma formatação responsiva de `Table` nativa do Bootstrap.
   - Oferece botões rápidos para a deleção (`DELETE` com confirmação) e atalho de redirecionamento de edição para as séries.
 - **`components/SerieForm`**: Atende as demandas de requisições de Inserção de dados ou Edição.
+  - Utiliza `useSeries()` para mutations e `useSerieById()` para edição. 
   - Possui os campos de texto estritamente obrigatórios pelo enunciado (Título, Número de Temporadas, Data de Lançamento da Temporada, Diretor, Produtora, Categoria e Data em que assistiu).
   - Trata o endpoint assíncrono para novos inserts através de `POST` originando novos blocos, invalidando o cache e renderizando a lista completa de volta.
   - Identifica URLs de edição do tipo `/editar/:id` buscando antecipadamente a série em específico (`GET /:id`) e injetando as re-submissões de edição pelo protocolo adequado da API (`PUT`). Traz a validação nativa de `<form>` no HTML (`required` e `min`).
+
+### Hooks Customizados ("Lógica de Estado Centralizada")
+- **`hooks/useSeries`**: Hook customizado que encapsula toda lógica do TanStack Query.
+  - `useSeries()`: Gerencia listagem, adição, edição e exclusão de séries.
+  - `useSerieById(id)`: Busca série específica para modo edição.
+  - Centraliza tratamento de erros (`onError`), cache (`staleTime`) e invalidação de queries.
 
 ---
 
@@ -118,7 +150,7 @@ Esses módulos agora encapsulam solicitações `Axios` controladas pelas feature
 | **TypeScript** (v5) | Suporte de validações com Tipagem Estática mitigando riscos de sintaxe (via interface `Serie`). |
 | **Bootstrap** (v5.3) | Biblioteca de Estilização (*Material-Design Like UI*) escolhida para modernizar responsividade em layout com navbar, cartões, inputs visuais e tabelas. |
 | **React Router** (v7) | Tratamento e gerenciamento da biblioteca de roteamento de páginas estáticas ou rotas lógicas da API com *Page Reloading* de forma ágil em modelo SPA. |
-| **TanStack Query** (v5)| Hook wrapper avançado de dados de rede, lidando e controlando cache (`useQuery` e `useMutation`). |
+| **TanStack Query** (v5)| Hook wrapper avançado de dados de rede com custom hooks (`useSeries`, `useSerieById`) para encapsular lógica de cache, mutations e tratamento de erros. |
 | **Axios** (v1.13) | Integrador especializado em rotinas de *fetching* para as requisições nativas de HTTP REST orientou toda nossa listagem CRUD. |
 | **Vitest** (v4) | Framework de Testes integrados para o recurso adicional do projeto. |
 

@@ -19,9 +19,9 @@ vi.mock('react-router-dom', async () => {
 
 vi.mock('@tanstack/react-query', () => ({
     useQuery: () => useQueryMock(),
-    useMutation: (options: any) => ({
-        mutate: (...args: any[]) => {
-            mockMutate(...args)
+    useMutation: (options: { onSuccess?: () => void }) => ({
+        mutate: (arg: unknown) => {
+            mockMutate(arg)
             options?.onSuccess?.()
         },
     }),
@@ -99,9 +99,7 @@ describe('SerieForm', () => {
         fireEvent.click(screen.getByRole('button', { name: /salvar alterações/i }))
 
         expect(mockMutate).toHaveBeenCalledWith(
-            expect.objectContaining({
-                serie: expect.objectContaining({ title: 'Dark Atualizada' })
-            })
+            expect.objectContaining({ title: 'Dark Atualizada' })
         )
         expect(mockNavigate).toHaveBeenCalledWith('/series')
     })
